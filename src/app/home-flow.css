@@ -38,6 +38,15 @@
   line-height: 0.95;
   margin: 10px 0 12px;
 }
+/* Each sentence of the headline stays whole: it breaks between them, never inside one. */
+.v4 .sf-head h1 span {
+  display: inline-block;
+}
+@media (max-width: 350px) {
+  .v4 .sf-head h1 {
+    font-size: 34px;
+  }
+}
 .v4 .sf-head .v4-lede {
   color: #c9c9c5;
   margin: 0 auto;

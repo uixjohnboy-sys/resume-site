@@ -77,12 +77,17 @@ export default function HomeBody({ hero }: { hero: ReactNode }) {
           <div className="sf-head">
             {/* No-break spaces: on a phone the label breaks at the dot, not before "certified" alone. */}
             <p className="v4-kicker">GoHighLevel specialist&nbsp;· HighLevel&nbsp;certified</p>
-            <h1 id="hero-h">I build what your CRM can&apos;t.</h1>
+            {/* Headline (JB OK 11-29, blind panel of the same 4 readers): "Leads answered. Calendars booked." picked by 3 of 4, 55/80;
+                "GoHighLevel, set up to book." 49; "I turn leads into bookings." 39; the old "I build what your CRM can't." 28, last
+                for every reader (GoHighLevel IS the CRM). The old line lives on in the footer and on the Custom apps tab. */}
+            <h1 id="hero-h">
+              <span>Leads answered.</span> <span>Calendars booked.</span>
+            </h1>
             <p className="v4-lede">
-              Leads go cold when nobody replies. I&nbsp;set&nbsp;up GoHighLevel or fix yours, so&nbsp;new leads get an email reply in seconds and follow-ups that stop when&nbsp;they&nbsp;book. Nothing goes live until it works on test&nbsp;contacts.
+              Leads go cold when nobody replies. I&nbsp;set&nbsp;up GoHighLevel or fix yours, so&nbsp;new leads get a&nbsp;text or email reply in seconds, and follow-ups that stop when&nbsp;they&nbsp;book. Nothing goes live until it works on test&nbsp;contacts.
             </p>
             {/* JB 2026-11-29: the lede picked by three blind reader panels (AU clinic owner, UK agency owner, US trades owner,
-                OnlineJobs.ph employer). "Email" on purpose: the account sends no texts. "Part-time" lives in the top bar.
+                OnlineJobs.ph employer). "Text or email" since 11-29 (4 of 4 readers, none found it dishonest): true in a client's account; the demo pages say the demos are email only and why. "Part-time" lives in the top bar.
                 Last sentence (same four readers, blind A/B/C, 11-29): "Nothing goes live until it works on test contacts"
                 picked 4 of 4, 57/80, over "I check it all on test contacts..." 48 and the old "I test it all on test
                 contacts..." 41, which every reader flagged for saying test twice. The &nbsp;s keep "I", "so" and

@@ -14,6 +14,22 @@ export const metadata: Metadata = {
   description:
     "HighLevel-certified GoHighLevel specialist in the Philippines, in GHL since 2023. White-label workflows, funnels and snapshots for agencies in Australia and the US.",
   alternates: { canonical: "/" },
+  // Link previews (LinkedIn, WhatsApp, Facebook) carry the hero's own words since 11-29; the search description above
+  // stays keyword-led for Google.
+  openGraph: {
+    title: "John Boy Roxas, GoHighLevel specialist",
+    description:
+      "Leads answered. Calendars booked. I set up GoHighLevel or fix yours, so new leads get a text or email reply in seconds, and follow-ups that stop when they book.",
+    url: "https://www.johnboydesign.com",
+    siteName: "John Boy Roxas",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "John Boy Roxas, GoHighLevel specialist",
+    description:
+      "Leads answered. Calendars booked. I set up GoHighLevel or fix yours, so new leads get a text or email reply in seconds, and follow-ups that stop when they book.",
+  },
 };
 
 export default function Home() {

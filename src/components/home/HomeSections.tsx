@@ -18,7 +18,8 @@ const PROBLEM: Record<string, string> = {
   integrations: "Your tools don't talk to each other",
   "fixes-and-audits": "A workflow does something it shouldn't",
   "agency-snapshots": "Every new client account takes days to set up",
-  "custom-apps": "GoHighLevel can't do what you need",
+  // The old homepage headline (until 11-29) lives here, where it is literally true.
+  "custom-apps": "I build what your CRM can't.",
 };
 
 // Button labels (JB 2026-11-28: the kinds of work as buttons, 4 over 3); the full title heads the panel.

@@ -8,7 +8,7 @@ import { anton, host, plex } from "@/app/fonts";
 // and how a visitor tests it. Facts come from PortfolioProjects/funnel-studio/LUMIERE-AUDIT.md (status blocks of
 // 23 and 24 Nov 2026), LUMIERE-IMAGE-SHORTLIST.md (licensed stock, before/after pairs), work.ts (logo and layout by
 // JB, photos stock) and the live site's own copy, read on 28 Nov 2026: two pages, a Pacific-time calendar, a health
-// intake form, a Conversation AI front desk in the chat. Email only, no texts. Noindex like the other project pages.
+// intake form, a Conversation AI front desk in the chat. Email only: my demo account can't send texts. In your account, the same workflow can text too. Noindex like the other project pages.
 
 const SITE = "https://lumiereaesthetic.johnboydesign.com";
 const BUILD_VIDEO = "https://drive.google.com/file/d/1MfN7JlZdr9jzJutqL36mKz29GjWOKWId/view";

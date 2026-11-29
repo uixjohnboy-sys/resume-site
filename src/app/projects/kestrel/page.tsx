@@ -64,7 +64,7 @@ export default function KestrelProject() {
             Open the site
           </a>
         </div>
-        <p className="pj-fine">Made-up clinic: no real appointment, but the emails are real. Email only, no texts. The people photos are licensed stock.</p>
+        <p className="pj-fine">Made-up clinic: no real appointment, but the emails are real. Email only: my demo account can't send texts. In your account, the same workflow can text too. The people photos are licensed stock.</p>
         <Image className="pj-shot" src="/work/demos/kestrel-home-1440.webp" alt="Kestrel Physio home page with the two-question appointment finder" width={1440} height={900} sizes="(max-width: 1100px) 92vw, 1040px" priority />
       </header>
 
