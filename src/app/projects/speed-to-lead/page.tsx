@@ -18,6 +18,15 @@ export const metadata: Metadata = {
   title: "Speed-to-lead for a trades business: quote follow-up on GoHighLevel | John Boy Roxas",
   description: "A made-up roofing business with a real GoHighLevel follow-up: every quote enquiry gets an email reply with a booking link, then follow-ups on day 1, 3 and 7 until they book.",
   robots: { index: false, follow: false },
+  // Static JPG preview: LinkedIn would not load a preview from the generated PNG (JB's Featured, 2026-12-01).
+  openGraph: {
+    type: "website",
+    url: "https://www.johnboydesign.com/projects/speed-to-lead",
+    title: "Every quote enquiry gets a reply in seconds (live GoHighLevel demo)",
+    description: "A made-up roofing business with a real GoHighLevel follow-up: a reply with a booking link, then day 1, 3 and 7 follow-ups until they book. Try it with your own email.",
+    images: [{ url: "https://www.johnboydesign.com/og/speed-to-lead.jpg", width: 1200, height: 630, alt: "Speed-to-lead demo: the Tallowood Roofing quote form" }],
+  },
+  twitter: { card: "summary_large_image", images: ["https://www.johnboydesign.com/og/speed-to-lead.jpg"] },
 };
 
 const built = [

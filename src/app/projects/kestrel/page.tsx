@@ -16,6 +16,15 @@ export const metadata: Metadata = {
   title: "Kestrel Physio: a clinic booking site on GoHighLevel | John Boy Roxas",
   description: "A made-up Brisbane physio clinic with a real booking system: two questions find the right visit, live GoHighLevel calendars, confirmation and reminder emails, follow-up workflows.",
   robots: { index: false, follow: false },
+  // Static JPG preview: LinkedIn would not load a preview from the generated PNG (JB's Featured, 2026-12-01).
+  openGraph: {
+    type: "website",
+    url: "https://www.johnboydesign.com/projects/kestrel",
+    title: "Kestrel Physio: a clinic booking site on GoHighLevel (live demo)",
+    description: "A made-up Brisbane physio clinic with a real booking system: two questions find the right visit, five live calendars, reminder emails and follow-up workflows.",
+    images: [{ url: "https://www.johnboydesign.com/og/kestrel.jpg", width: 1200, height: 630, alt: "Kestrel Physio demo home page" }],
+  },
+  twitter: { card: "summary_large_image", images: ["https://www.johnboydesign.com/og/kestrel.jpg"] },
 };
 
 const built = [
