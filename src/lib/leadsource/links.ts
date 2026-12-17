@@ -22,10 +22,14 @@ export function adQuery(channel: Channel, code: string, clickId: string): string
   return pairs.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
 }
 
+/** Opens the booking page on Brisbane time, as the page promises. Without it the GoHighLevel widget uses the visitor's own zone.
+ *  Not a tracking value, so it rides on the plain link too. */
+const BOOKING_TZ = "timezone=Australia%2FBrisbane";
+
 export function adHref(base: string, channel: Channel, code: string, clickId: string): string {
-  const q = adQuery(channel, code, clickId);
-  if (!q) return base;
-  return `${base}${base.includes("?") ? "&" : "?"}${q}`;
+  const parts = [adQuery(channel, code, clickId), base.startsWith("https://") ? BOOKING_TZ : ""].filter(Boolean);
+  if (!parts.length) return base;
+  return `${base}${base.includes("?") ? "&" : "?"}${parts.join("&")}`;
 }
 
 /** What the card prints under "This link sends": the same pairs, broken before each "&". */

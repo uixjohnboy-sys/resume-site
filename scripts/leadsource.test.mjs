@@ -116,7 +116,9 @@ await test("referrer only: Facebook, Instagram and Google hosts by name; any oth
 
 await test("no tracking tags: the plain link carries nothing and no code", () => {
   assert.equal(adQuery("plain", "ref-K7Q2", "demoX"), "");
-  assert.equal(adHref("https://book.example.invalid/x", "plain", "ref-K7Q2", "demoX"), "https://book.example.invalid/x");
+  assert.equal(adHref("https://book.example.invalid/x", "plain", "ref-K7Q2", "demoX"), "https://book.example.invalid/x?timezone=Australia%2FBrisbane");
+  assert.equal(adHref("/demo/lead-source/report", "plain", "", "demoX"), "/demo/lead-source/report");
+  assert.ok(adHref("https://book.example.invalid/x", "fb", "ref-K7Q2", "demoX").endsWith("&timezone=Australia%2FBrisbane"));
   assert.equal(adSends("plain", "ref-K7Q2"), "");
 });
 
