@@ -28,7 +28,7 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
           If you book, we keep your first name, your email, the time you pick, the link you clicked and basic page visit details, only to show this demo. They
           are stored in HighLevel (GoHighLevel), a service based outside Australia. You will get a booking confirmation email and may get reminders. John Boy gets
           an alert email with your first name, time and source. We delete your details, your booking and that email within 30 days. HighLevel can restore deleted
-          contacts for up to 60 more days, then they are gone for good. The report never shows your name or email.
+          contacts for up to 60 more days, then they are gone for good. If John Boy already knew you, only the demo booking is removed. The report never shows your name or email.
         </p>
         <p>
           Questions or deletion sooner: <a href="mailto:uix.johnboy@gmail.com">uix.johnboy@gmail.com</a>
@@ -143,6 +143,11 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
                       Try a demo ad
                     </a>
                   )}
+                  {paused ? null : (
+                    <a className="textlink" href="#report">
+                      See the live report
+                    </a>
+                  )}
                   {MEASURED.recording ? (
                     <a className="textlink" href="#watch">
                       Rather watch? See the recording
@@ -201,11 +206,11 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
               </div>
             </div>
             <p className="install">
-              For the test contact below, GoHighLevel&apos;s own attribution says Social media. This build saves Facebook.
+              For this test contact&apos;s first booking, GoHighLevel&apos;s own attribution says Social media. This build saves Facebook.
             </p>
             <p className="install">
               Built from fields, workflows and a Smart List an agency can rebuild in any sub-account. Per clinic you set the calendar, the alert recipient and the mapping list, then book once
-              through each channel&apos;s link to check the source before the ads go live.
+              through each channel&apos;s link to check the source before the ads go live. It comes with a setup and test guide.
             </p>
             {SHOTS_READY ? (
             <div className="shots">
@@ -221,7 +226,7 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
                   <Image src="/projects/lead-source/ghl-pipeline-v2.jpg" alt="The DEMO Kestrel Physio pipeline: each booking card shows its booking source, such as Facebook, Instagram, Google or Unknown, under Booked, Attended, No-show or Cancelled." width={1046} height={516} sizes="(max-width: 760px) 100vw, 560px" />
                   <span className="sr"> (opens full size in a new tab)</span>
                 </a>
-                <figcaption>The pipeline: Booked (Not marked yet on the report), Attended, No-show, Cancelled. A booking from an existing contact is marked Excluded and left out of the report.</figcaption>
+                <figcaption>The pipeline: Booked (shown as &quot;Not marked yet&quot; on the report), Attended, No-show, Cancelled. A booking from an existing contact is marked Excluded and left out of the report.</figcaption>
               </figure>
               <figure>
                 <a className="shot img" href="/projects/lead-source/ghl-smartlist.png" target="_blank" rel="noopener">
@@ -275,7 +280,7 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
                 </ul>
               </div>
               <p className="foot">
-                The values saved on the test contact above, who booked twice. GoHighLevel also keeps the gclid or fbclid on the contact, ready for offline conversions later.
+                The values saved on the test contact above, who booked twice. The build also saves the latest gclid or fbclid on the contact, ready for offline conversions later.
               </p>
             </div>
           </section>

@@ -261,7 +261,7 @@ export default function Report() {
                   ? "In the live report, this marks a test booking John Boy made, kept so the report is never empty."
                   : "A test booking John Boy made, kept so the report is never empty."}
               </p>
-              <p className="small">Booked at is when the booking was made, rounded to 15 minutes. The report never shows names, emails or appointment times.</p>
+              <p className="small">Booked at is when the booking was made, rounded to 15 minutes. Code hidden means another visitor&apos;s booking: only they can see their code. The report never shows names, emails or appointment times.</p>
             </div>
           </div>
         </>

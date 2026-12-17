@@ -1035,6 +1035,9 @@ html:has(.ls) body {
   }
 }
 @media (max-width: 760px) {
+  .ls .stack .r1 > span:last-child {
+    text-align: right;
+  }
   .ls .wrap {
     padding: 0 16px;
   }

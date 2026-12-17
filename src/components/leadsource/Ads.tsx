@@ -154,7 +154,7 @@ export default function Ads({ paused, bookingBase }: { paused: boolean; bookingB
           <div className="kv">
             <span className="lbl">This link sends</span>
             <code>{adSends("google", code)}</code>
-            <p className="note">Google&apos;s auto-tagging style: a click ID only. The mapping reads the click ID as Google.</p>
+            <p className="note">Google&apos;s auto-tagging style: a click ID only. The mapping reads the click ID as Google. It sends no campaign name, so the campaign shows as Not set. In a live account, add utm_campaign in the Final URL suffix.</p>
           </div>
           <div className="kv">
             <span className="lbl">Should show as</span>
@@ -184,7 +184,7 @@ export default function Ads({ paused, bookingBase }: { paused: boolean; bookingB
           </article>
           <div className="kv">
             <span className="lbl">This link sends</span>
-            <p>Nothing. No tags, no test code.</p>
+            <p>No tags and no test code. It only sets Brisbane time.</p>
           </div>
           <div className="kv">
             <span className="lbl">Should show as</span>
