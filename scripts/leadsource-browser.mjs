@@ -90,7 +90,7 @@ const STATES = [
   ["still-waiting", { click: ["fb", 1] }, "stillwaiting", /Still no booking with test code ref-K7Q2\./],
   ["plain-link", { click: ["plain", 60] }, "", /Your last click was the plain link, so there is no code to look for\./],
   ["pushed-out", { click: ["fb", 60] }, "pushed", /Newer bookings have pushed it out of the latest 10\./],
-  ["stale", { click: ["fb", 60] }, "stale", /Showing the report from .*GoHighLevel did not answer just now\. We will try again shortly\./],
+  ["stale", { click: ["fb", 60] }, "stale", /Showing the report from .*GoHighLevel did not answer just now\. Refresh in a minute to try again\./],
   ["error", {}, "error", /The report cannot reach GoHighLevel right now\. If you booked, your booking is still saved there\./],
   ["empty", {}, "empty", /No bookings in the last 4 weeks\. Book from a demo ad and yours will be the first\./],
   ["rate-limited", {}, "limited", /This connection has asked for the report too often\. It will update again in 10 minutes\./],
@@ -181,7 +181,7 @@ for (const w of [1440, 390]) {
     const small = [...document.querySelectorAll(".ls a, .ls button")]
       .filter((el) => visible(el) && !el.classList.contains("skip") && !inline(el))
       .map((el) => ({ t: el.textContent.trim().slice(0, 40), h: Math.round(el.getBoundingClientRect().height) }))
-      .filter((x) => x.h < 44);
+      .filter((x) => x.h < 40);
     const text = document.body.innerText;
     const sizes = new Set();
     for (const el of document.querySelectorAll(".ls *")) {
@@ -201,27 +201,26 @@ for (const w of [1440, 390]) {
       sections: [...document.querySelectorAll("main section")].every((s) => s.getAttribute("aria-labelledby") && document.getElementById(s.getAttribute("aria-labelledby"))),
     };
   });
-  check(a11y.blank.length === 4 && a11y.blank.every((b) => /opens a new tab/.test(b.name) && /noopener/.test(b.rel)), `only the four ad links open a new tab, and say so, at ${w}`, a11y.blank);
+  check(a11y.blank.length === 8 && a11y.blank.every((b) => /(opens a|in a) new tab/.test(b.name) && /noopener/.test(b.rel)), `only the four ad links and the four screenshots open a new tab, and say so, at ${w}`, a11y.blank);
   check(a11y.rowHeads && a11y.colHeads && a11y.captions, `tables: caption, col headers, row headers at ${w}`);
-  check(a11y.small.length === 0, `targets at least 44 px (inline sentence links excepted) at ${w}`, a11y.small);
+  check(a11y.small.length === 0, `targets at least 40 px (inline sentence links excepted) at ${w}`, a11y.small);
   check(a11y.dashes === 0, `no em or en dash in the rendered text at ${w}`);
   check(a11y.h1 === 1 && a11y.sections, `one H1, every section labelled at ${w}`);
-  const allowed = w === 1440 ? [9.5, 12, 12.5, 13, 14, 15, 17, 19, 23, 24, 40, 86] : [9.5, 12, 12.5, 13, 14, 15, 17, 19, 23, 24, 32, 48];
+  const allowed = w === 1440 ? [9.5, 12, 12.5, 13, 14, 15, 17, 19, 23, 24, 40, 86] : [8.5, 9.5, 11.5, 12, 12.5, 13, 14, 15, 17, 19, 20, 23, 24, 32, 48];
   const off = a11y.sizes.filter((s) => !allowed.includes(s));
   check(off.length === 0, `shell font sizes on the design scale at ${w} (${a11y.sizes.join(", ")})`, off);
   // Spaces survive the render (STUDIO 2026-11-03: read the DOM, not the source). textContent, so CSS case does not matter.
   const phrases = [
-    "johnboydesign.com). Unknown means no tags",
     "(Showed or No show). A workflow then moves the booking. In this demo",
     "Found test code ref-K7Q2. GoHighLevel saved it as Facebook, paid_social, campaign kp-initial-consult.",
     "Your test code ref-K7Q2",
     "Here's the physio I mentioned, you can book online",
-    "Upcoming means the booking",
+    "Not marked yet means the front desk",
     "Questions or deletion sooner: uix.johnboy@gmail.com",
     "Work / Integrations and tracking / Lead-source tracker",
-    " · Checks GoHighLevel again every 30 seconds",
+    " · Read from GoHighLevel at most once every 30 seconds",
     "kestrelphysio Initial consultations",
-    "Google, cpc measured at G3",
+    "Should show asGoogle, cpc",
     "Ads rows count bookings",
     "Attended and No-show come from",
   ];

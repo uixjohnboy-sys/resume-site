@@ -273,13 +273,13 @@ await test("Booked at: rounded down to 15 minutes, Brisbane; createdAt when the 
 });
 
 await test("stage names map to report words; unknown names fall back to the status", () => {
-  assert.equal(publicStage("Booked"), "Upcoming");
+  assert.equal(publicStage("Booked"), "Not marked yet");
   assert.equal(publicStage("Attended"), "Attended");
   assert.equal(publicStage("No-show"), "No-show");
   assert.equal(publicStage("No show"), "No-show");
   assert.equal(publicStage("Cancelled"), "Cancelled");
   assert.equal(publicStage("Something", "abandoned"), "Cancelled");
-  assert.equal(publicStage("Something", "open"), "Upcoming");
+  assert.equal(publicStage("Something", "open"), "Not marked yet");
 });
 
 await test("allowlists: sources and campaigns", () => {
@@ -291,7 +291,7 @@ await test("allowlists: sources and campaigns", () => {
 });
 
 await test("optional rows show only when above 0, in the design's order, before Total", () => {
-  const mk = (q, ref = "") => ({ ...normaliseTouch(touchFromUrl(`?${q}`)), ref, stage: "Upcoming", bookedAt: NOW - 3600e3, seed: false });
+  const mk = (q, ref = "") => ({ ...normaliseTouch(touchFromUrl(`?${q}`)), ref, stage: "Not marked yet", bookedAt: NOW - 3600e3, seed: false });
   const r = buildReport([mk("utm_source=fb&utm_medium=email"), mk("ttclid=x"), mk("fbclid=x"), mk("utm_source=google&utm_medium=organic")], { now: NOW, updatedAt: NOW, stale: false, mode: "live" });
   assert.deepEqual(r.rows.map((x) => x.name), ["Facebook ads", "Instagram ads", "Google Ads", "Unknown", "Google, free", "Facebook, free", "TikTok", "Other"]);
   assert.equal(r.total.booked, 4);
@@ -395,7 +395,7 @@ await test("shared cache: one provider call per window whatever the traffic; las
   resetMemory();
   let calls = 0;
   let fail = false;
-  const p = { mode: "fixture", list: async () => { calls++; if (fail) throw Object.assign(new Error("x"), { reason: "status 500" }); return [{ ref: "ref-AB12", source: "Facebook", medium: "paid_social", campaign: "kp-initial-consult", stage: "Upcoming", bookedAt: 0, seed: true }]; } };
+  const p = { mode: "fixture", list: async () => { calls++; if (fail) throw Object.assign(new Error("x"), { reason: "status 500" }); return [{ ref: "ref-AB12", source: "Facebook", medium: "paid_social", campaign: "kp-initial-consult", stage: "Not marked yet", bookedAt: 0, seed: true }]; } };
   const t0 = 1_000_000;
   const results = await Promise.all(Array.from({ length: 50 }, () => getBookings(p, t0)));
   assert.equal(calls, 1);
@@ -461,6 +461,14 @@ await test("no em dash or en dash in the page, components, API or library", () =
   assert.ok(files.length >= 8, `found ${files.length} files`);
   const bad = files.filter((f) => /[–—]/.test(readFileSync(f, "utf8")));
   assert.deepEqual(bad, []);
+});
+
+await test("a stranger's code is never printed; the visitor's own and the test bookings are", () => {
+  const mk = (ref, seed, ago) => ({ ...normaliseTouch(touchFromUrl("?utm_source=fb&utm_medium=paid_social")), ref, stage: "Not marked yet", bookedAt: Date.now() - ago, seed });
+  const bookings = [mk("ref-AAAA", false, 1000), mk("ref-BBBB", false, 2000), mk("ref-CCCC", true, 3000), mk("", false, 4000)];
+  const opts = { now: Date.now(), updatedAt: Date.now(), stale: false, mode: "live" };
+  assert.deepEqual(buildReport(bookings, { ...opts, ref: "ref-BBBB" }).latest.map((b) => b.code), ["Code hidden", "ref-BBBB", "ref-CCCC", "No code"]);
+  assert.deepEqual(buildReport(bookings, { ...opts, ref: "" }).latest.map((b) => b.code), ["Code hidden", "Code hidden", "ref-CCCC", "No code"]);
 });
 
 console.log(`${passed} passed`);

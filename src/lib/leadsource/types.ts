@@ -4,7 +4,7 @@
 
 export type Source = "Facebook" | "Instagram" | "Google" | "TikTok" | "Referral" | "Unknown" | "Other";
 export type Medium = "paid_social" | "cpc" | "organic" | "referral" | "none" | "Other";
-export type Stage = "Upcoming" | "Attended" | "No-show" | "Cancelled";
+export type Stage = "Not marked yet" | "Attended" | "No-show" | "Cancelled";
 
 export type RowName =
   | "Facebook ads"
@@ -36,7 +36,7 @@ export type Counts = { booked: number; upcoming: number; attended: number; noSho
 export type PublicRow = Counts & { name: RowName | "Total" };
 
 export type PublicBooking = {
-  code: string; // ref-XXXX or "No code"
+  code: string; // ref-XXXX (own or test booking), "Code hidden" or "No code"
   source: Source;
   medium: Medium;
   campaign: string; // a value from the campaign allowlist, "Not set" or "Other"

@@ -47,6 +47,17 @@ html:has(.ls) body {
 .ls a {
   color: inherit;
 }
+.ls .textlink,
+.ls .crumb a,
+.ls .privacy a,
+.ls .state p a,
+.ls .plain .bubble a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ls h2[tabindex="-1"]:focus {
+  outline: none;
+}
 .ls :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
@@ -1017,6 +1028,12 @@ html:has(.ls) body {
   color: var(--muted);
 }
 
+@media (max-width: 960px) {
+  .ls .srcblk {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
 @media (max-width: 760px) {
   .ls .wrap {
     padding: 0 16px;

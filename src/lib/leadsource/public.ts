@@ -38,14 +38,14 @@ export function publicRef(v: unknown): string {
 /** A pipeline stage name to the report's word for it. Unknown names fall back to the opportunity status. */
 export function publicStage(stageName: unknown, status?: unknown): Stage {
   const s = str(stageName).toLowerCase().replace(/[\s_-]+/g, "");
-  if (s === "booked" || s === "upcoming") return "Upcoming";
+  if (s === "booked" || s === "upcoming") return "Not marked yet";
   if (s === "attended" || s === "showed") return "Attended";
   if (s === "noshow") return "No-show";
   if (s === "cancelled" || s === "canceled") return "Cancelled";
   const st = str(status).toLowerCase();
   if (st === "won") return "Attended";
   if (st === "lost" || st === "abandoned") return "Cancelled";
-  return "Upcoming";
+  return "Not marked yet";
 }
 
 // Times. Brisbane is UTC+10 all year (no daylight saving), so the offset is fixed and the labels never depend on the

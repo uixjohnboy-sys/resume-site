@@ -25,9 +25,10 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
       <div>
         <p>This is a demo by John Boy Roxas. Kestrel Physio is made up and no appointment will happen.</p>
         <p>
-          If you book, we keep your first name, your email, the time you pick and the link you clicked, only to show this demo. They are stored in HighLevel
-          (GoHighLevel), a service based outside Australia. You will get a booking confirmation email. We delete your details and booking within 30 days. The
-          report never shows your name or email.
+          If you book, we keep your first name, your email, the time you pick, the link you clicked and basic page visit details, only to show this demo. They
+          are stored in HighLevel (GoHighLevel), a service based outside Australia. You will get a booking confirmation email and may get reminders. John Boy gets
+          an alert email with your first name, time and source. We delete your details, your booking and that email within 30 days. HighLevel can restore deleted
+          contacts for up to 60 more days, then they are gone for good. The report never shows your name or email.
         </p>
         <p>
           Questions or deletion sooner: <a href="mailto:uix.johnboy@gmail.com">uix.johnboy@gmail.com</a>
@@ -43,7 +44,7 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
         <div>
           <h2 id="ads-h">Pick a demo ad</h2>
           <p className="secsub">
-            Three demo ads carry the tags a real Facebook, Instagram or Google ad would. The fourth link carries nothing, to show what you lose without tags.
+            Three demo ads carry the tags or click ID a real Facebook, Instagram or Google ad would. The fourth link carries nothing, to show what you lose without tags.
           </p>
         </div>
       </div>
@@ -56,7 +57,7 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
       <div className="sechead">
         <span className="secno lbl">{reportFirst ? "01" : "02"}</span>
         <div>
-          <h2 id="rep-h">The live report</h2>
+          <h2 id="rep-h" tabIndex={-1}>The live report</h2>
           <p className="secsub">
             Read live from John Boy&apos;s GoHighLevel demo account. Last 4 weeks, plus John Boy&apos;s own test bookings so it is never empty. Times are
             Brisbane time (AEST).
@@ -116,6 +117,7 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
               <div>
                 <p className="kick lbl">Live demo · GoHighLevel</p>
                 <h1>Your booking</h1>
+                <p className="lead">If you booked from a demo ad in this browser, your booking is marked in the report below.</p>
                 <a className="textlink" href="/demo/lead-source#ads">
                   Back to the demo ads
                 </a>
@@ -199,6 +201,9 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
               </div>
             </div>
             <p className="install">
+              For the test contact below, GoHighLevel&apos;s own attribution says Social media. This build saves Facebook.
+            </p>
+            <p className="install">
               Built from fields, workflows and a Smart List an agency can rebuild in any sub-account. Per clinic you set the calendar, the alert recipient and the mapping list, then book once
               through each channel&apos;s link to check the source before the ads go live.
             </p>
@@ -207,24 +212,28 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
               <figure>
                 <a className="shot img" href="/projects/lead-source/ghl-contact.jpg" target="_blank" rel="noopener">
                   <Image src="/projects/lead-source/ghl-contact.jpg" alt="A test contact in GoHighLevel with the DEMO Booking source fields: first source Facebook, last source Google." width={1568} height={751} sizes="(max-width: 760px) 100vw, 560px" />
+                  <span className="sr"> (opens full size in a new tab)</span>
                 </a>
-                <figcaption>A test contact with its lead source fields.</figcaption>
+                <figcaption>A test contact with its booking source fields.</figcaption>
               </figure>
               <figure>
-                <a className="shot img" href="/projects/lead-source/ghl-pipeline.jpg" target="_blank" rel="noopener">
-                  <Image src="/projects/lead-source/ghl-pipeline.jpg" alt="The DEMO Kestrel Physio pipeline with bookings in Booked, Attended, No-show and Cancelled." width={1568} height={751} sizes="(max-width: 760px) 100vw, 560px" />
+                <a className="shot img" href="/projects/lead-source/ghl-pipeline-v2.jpg" target="_blank" rel="noopener">
+                  <Image src="/projects/lead-source/ghl-pipeline-v2.jpg" alt="The DEMO Kestrel Physio pipeline: each booking card shows its booking source, such as Facebook, Instagram, Google or Unknown, under Booked, Attended, No-show or Cancelled." width={1046} height={516} sizes="(max-width: 760px) 100vw, 560px" />
+                  <span className="sr"> (opens full size in a new tab)</span>
                 </a>
-                <figcaption>The pipeline: Booked (Upcoming on the report), Attended, No-show, Cancelled. An existing contact lands as an excluded booking.</figcaption>
+                <figcaption>The pipeline: Booked (Not marked yet on the report), Attended, No-show, Cancelled. A booking from an existing contact is marked Excluded and left out of the report.</figcaption>
               </figure>
               <figure>
                 <a className="shot img" href="/projects/lead-source/ghl-smartlist.png" target="_blank" rel="noopener">
                   <Image src="/projects/lead-source/ghl-smartlist.png" alt="The DEMO Bookings by source Smart List, one row per test contact with the booking source fields as columns." width={1568} height={330} sizes="(max-width: 760px) 100vw, 560px" />
+                  <span className="sr"> (opens full size in a new tab)</span>
                 </a>
                 <figcaption>The Smart List the build adds, with the eight fields as columns.</figcaption>
               </figure>
               <figure>
                 <a className="shot img" href="/projects/lead-source/ghl-alert-email.png" target="_blank" rel="noopener">
                   <Image src="/projects/lead-source/ghl-alert-email.png" alt="The booking alert email: name, time, source Instagram and campaign." width={1548} height={368} sizes="(max-width: 760px) 100vw, 560px" />
+                  <span className="sr"> (opens full size in a new tab)</span>
                 </a>
                 <figcaption>The alert the clinic&apos;s team gets: first name, time, source and campaign.</figcaption>
               </figure>
@@ -235,16 +244,16 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
                 <h3>First touch (saved once, never overwritten)</h3>
                 <ul>
                   <li>
-                    Lead source <span>Facebook</span>
+                    Booking first source <span>Facebook</span>
                   </li>
                   <li>
-                    Lead medium <span>paid_social</span>
+                    Booking first medium <span>paid_social</span>
                   </li>
                   <li>
-                    Lead campaign <span>kp-initial-consult</span>
+                    Booking first campaign <span>kp-initial-consult</span>
                   </li>
                   <li>
-                    First touch date <span>17 Nov 2026</span>
+                    Booking first date <span>21 Nov 2026</span>
                   </li>
                 </ul>
               </div>
@@ -252,21 +261,21 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
                 <h3>Last touch (updated on every booking)</h3>
                 <ul>
                   <li>
-                    Last source <span>Google</span>
+                    Booking last source <span>Google</span>
                   </li>
                   <li>
-                    Last medium <span>cpc</span>
+                    Booking last medium <span>cpc</span>
                   </li>
                   <li>
-                    Last campaign <span>Not set</span>
+                    Booking last campaign <span>Not set</span>
                   </li>
                   <li>
-                    Last touch date <span>19 Nov 2026</span>
+                    Booking last date <span>23 Nov 2026</span>
                   </li>
                 </ul>
               </div>
               <p className="foot">
-                Example values for a returning test contact. GoHighLevel also keeps the gclid or fbclid on the contact, ready for offline conversions later.
+                The values saved on the test contact above, who booked twice. GoHighLevel also keeps the gclid or fbclid on the contact, ready for offline conversions later.
               </p>
             </div>
           </section>
@@ -276,7 +285,7 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
               <span className="secno lbl">04</span>
               <div>
                 <h2 id="ny-h">Not in this demo</h2>
-                <p className="secsub">Next steps for a real clinic. Named here so nothing is claimed that is not built.</p>
+                <p className="secsub">Next steps for a real clinic. None of these are built in this demo.</p>
               </div>
             </div>
             <ul className="notyet">
@@ -294,7 +303,7 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
               </li>
               <li>
                 <b>TikTok events</b>
-                <span>Send bookings back to TikTok. The mapping is written for TikTok click IDs, not yet tested.</span>
+                <span>Send bookings back to TikTok. Reading TikTok click IDs is a later step too.</span>
               </li>
               <li>
                 <b>Cost per patient</b>

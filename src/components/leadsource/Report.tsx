@@ -151,6 +151,7 @@ export default function Report() {
   }, [click, mine, load, RECENT_MS]);
 
   const retry = () => {
+    document.getElementById("rep-h")?.focus(); // the button goes away, so keep the keyboard in the section
     setStatus("loading");
     setStartedAt(Date.now());
     load();
@@ -175,9 +176,7 @@ export default function Report() {
             <>Read from GoHighLevel at most once every {CACHE_WINDOW_LABEL}</>
           )}
         </p>
-        {limited ? (
-          <p>This connection has asked for the report too often. It will update again in {limited}.</p>
-        ) : MEASURED.lagSeconds !== null && MEASURED.lagDate ? (
+        {!limited && MEASURED.lagSeconds !== null && MEASURED.lagDate ? (
           <p>
             New bookings usually appear within {MEASURED.lagSeconds} seconds, measured {MEASURED.lagDate}.
           </p>
@@ -188,18 +187,22 @@ export default function Report() {
         {code && mine !== "none" && mine !== "pending" ? <YoursBox mine={mine} code={code} data={data} /> : null}
       </div>
 
+      {/* Always present, so a screen reader hears a limit, an outage or an old copy (G4 A-m1). */}
+      <div role="status">
+        {limited ? <p className="stale">This connection has asked for the report too often. It will update again in {limited}.</p> : null}
+        {status === "error" ? <p className="stale">The report cannot reach GoHighLevel right now. If you booked, your booking is still saved there.</p> : null}
+        {data && (data.stale || clientStale) && status === "ok" ? (
+          <p className="stale">Showing the report from {data.updated}. GoHighLevel did not answer just now. Refresh in a minute to try again.</p>
+        ) : null}
+      </div>
+
       {fixture && (
         <p className="stale">
           Sample data. This build is not connected to GoHighLevel yet, so every row and count below is made up to show how the report works.
         </p>
       )}
-      {data && (data.stale || clientStale) && status === "ok" && (
-        <p className="stale">Showing the report from {data.updated}. GoHighLevel did not answer just now. We will try again shortly.</p>
-      )}
-
       {status === "error" && (
         <div className="state">
-          <p>The report cannot reach GoHighLevel right now. If you booked, your booking is still saved there.</p>
           <div className="acts">
             <button className="pill" type="button" onClick={retry}>
               Try again
@@ -230,7 +233,7 @@ export default function Report() {
             </div>
             <div className="notes">
               <p>
-                <b>Upcoming</b>{" "}means the booking is not yet marked Attended, No-show or Cancelled. Cancelled bookings stay counted.
+                <b>Not marked yet</b>{" "}means the front desk has not set the appointment to Showed, No show or Cancelled. Cancelled bookings stay counted.
               </p>
               <p>
                 <b>Attended and No-show</b>{" "}come from the appointment status the front desk sets in GoHighLevel (Showed or No show).{" "}
@@ -238,11 +241,11 @@ export default function Report() {
                 demo, John Boy sets them on his test bookings.
               </p>
               <p>
-                <b>Ads rows</b>{" "}count bookings with a paid tag or a Google click ID. Free visits from Google, Facebook or Instagram get their own rows when there are
-                any. Facebook adds a click ID to free posts too, so the tag decides.
+                <b>Ads rows</b>{" "}count bookings with a paid tag or a Google click ID. In this build, any link tagged as Google counts as Google Ads, and a
+                free Google visit with no tags is Unknown. Facebook and Instagram links with no paid tag get their own free rows. Facebook adds a click ID to free posts too, so the tag decides.
               </p>
               <p>
-                <b>Unknown</b>{" "}means the link had no tags and no click ID, like a link pasted into a message or the plain link on this page. It is counted,
+                <b>Unknown</b>{" "}means the link had no tags this build reads and no Google (gclid) or Facebook (fbclid) click ID, like a link pasted into a message or the plain link on this page. It is counted,
                 never dropped. The tracker does not guess from the referring site. GoHighLevel&apos;s own reports call it Direct traffic.
               </p>
             </div>
@@ -302,7 +305,7 @@ function YoursBox({ mine, code, data }: { mine: Exclude<Mine, "none" | "pending"
           <p>Your last click was the plain link, so there is no code to look for.</p>
           <p className="sub">
             If you booked from it, it is counted as {MEASURED.plainResult ?? "Unknown"}, like any untagged booking. No
-            tags, so the report cannot tell which one is yours. That is the point.
+            tags, so the report cannot tell which one is yours.
           </p>
         </div>
       </div>
@@ -317,8 +320,8 @@ function YoursBox({ mine, code, data }: { mine: Exclude<Mine, "none" | "pending"
             Still no booking with test code <b>{code}</b>.
           </p>
           <p className="sub">
-            If you finished booking, wait a minute and refresh. If you booked in another browser, your code stayed in this one. If your email was already a
-            contact in John Boy&apos;s GoHighLevel account, the demo leaves your booking out on purpose, so it never changes a real record.
+            If you finished booking, wait a minute and refresh. If you booked in another browser, your code stayed in this one. If you have been in
+            touch with John Boy before, the demo may leave your booking out of the report.
           </p>
         </div>
       </div>
@@ -370,7 +373,7 @@ function SourceTable({ rows, total, loading }: { rows: PublicRow[]; total?: Publ
             Booked
           </th>
           <th scope="col" className="n">
-            Upcoming
+            Not marked yet
           </th>
           <th scope="col" className="n">
             Attended
@@ -424,7 +427,7 @@ function SourceTable({ rows, total, loading }: { rows: PublicRow[]; total?: Publ
   );
 }
 
-const line2 = (r: PublicRow) => `${r.upcoming} upcoming, ${r.attended} attended, ${r.noShow} no-show, ${r.cancelled} cancelled`;
+const line2 = (r: PublicRow) => `${r.upcoming} not marked yet, ${r.attended} attended, ${r.noShow} no-show, ${r.cancelled} cancelled`;
 
 function SourceStack({ rows, total, loading }: { rows: PublicRow[]; total?: PublicRow; loading: boolean }) {
   return (
@@ -513,7 +516,7 @@ function LatestTable({ latest, loading }: { latest: PublicBooking[]; loading: bo
             return (
               <tr key={`${b.code}-${b.bookedAt}-${i}`} className={b.yours ? "me" : undefined} {...(target ? { "data-yours": "", tabIndex: -1 } : {})}>
                 <th scope="row" className="refc">
-                  {b.code}
+                  {b.code}{" "}
                   <Chips b={b} />
                 </th>
                 <td>{b.source}</td>

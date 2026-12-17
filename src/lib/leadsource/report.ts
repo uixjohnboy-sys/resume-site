@@ -9,7 +9,7 @@ const zero = (): Counts => ({ booked: 0, upcoming: 0, attended: 0, noShow: 0, ca
 
 function add(c: Counts, b: Booking) {
   c.booked++;
-  if (b.stage === "Upcoming") c.upcoming++;
+  if (b.stage === "Not marked yet") c.upcoming++;
   else if (b.stage === "Attended") c.attended++;
   else if (b.stage === "No-show") c.noShow++;
   else c.cancelled++;
@@ -42,7 +42,8 @@ export function buildReport(
   const ref = publicRef(opts.ref ?? "");
   const latestRaw = counted.slice(0, LATEST_MAX);
   const latest: PublicBooking[] = latestRaw.map((b) => ({
-    code: b.ref || "No code",
+    // A stranger's code can spell a word, so only the visitor's own code and the labelled test bookings are printed.
+    code: !b.ref ? "No code" : b.seed || (ref !== "" && b.ref === ref) ? b.ref : "Code hidden",
     source: b.source,
     medium: b.medium,
     campaign: b.campaign,

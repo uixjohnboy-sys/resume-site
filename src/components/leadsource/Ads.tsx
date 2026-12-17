@@ -22,7 +22,7 @@ export default function Ads({ paused, bookingBase }: { paused: boolean; bookingB
     return (
       <div className="paused">
         <p>
-          <b>Demo paused.</b>{" "}The demo ads are switched off for now. The report and the recording still work.
+          <b>Demo paused.</b>{" "}The demo ads are switched off for now. The report still works.
         </p>
       </div>
     );
@@ -45,7 +45,7 @@ export default function Ads({ paused, bookingBase }: { paused: boolean; bookingB
         <span>
           Your test code <code>{code || "ref-"}</code>
         </span>
-        <span>It rides in the demo ad links so the report can find your booking. It is random, and the report shows only the code, never your name or email.</span>
+        <span>It rides in the demo ad links so the report can find your booking. It is random, only you see your code on the report, and the report never shows your name or email.</span>
       </p>
 
       <div className="ads">
@@ -195,7 +195,7 @@ export default function Ads({ paused, bookingBase }: { paused: boolean; bookingB
                 <span className="ph">Referral</span>{" "}measured at G3
               </p>
             )}
-            <p className="note">This booking cannot be marked as yours. No tags, so the report cannot tell which one is yours. That is the point.</p>
+            <p className="note">This booking cannot be marked as yours. No tags, so the report cannot tell which one is yours.</p>
           </div>
         </div>
       </div>
