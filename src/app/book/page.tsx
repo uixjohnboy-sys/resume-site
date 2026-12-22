@@ -30,6 +30,7 @@ const faqs = [
   ["What if I'm not sure GoHighLevel is right for my business?", "That is what the call is for. I will tell you honestly if it is the right tool, with no pressure either way."],
   ["Do you sign NDAs?", "Yes. I am happy to sign one before you share anything about your business."],
   ["What if the work takes longer than expected?", "I scope the work upfront and tell you early if a timeline shifts."],
+  ["Can I check your past work?", "Client work is under NDA or client agreements, so I can't hand out contacts. What I can show you is the follow-up teardown with its written fix list, the demos you can test yourself, my HighLevel certifications, and a small first job so you can judge the work before you commit."],
   ["Can I hire you for a one-off task?", "Yes. Hourly work suits smaller jobs, and a monthly block of hours suits ongoing support."],
 ];
 

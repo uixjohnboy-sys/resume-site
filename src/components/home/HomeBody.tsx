@@ -84,7 +84,7 @@ export default function HomeBody({ hero }: { hero: ReactNode }) {
               <span>Leads answered.</span> <span>Calendars booked.</span>
             </h1>
             <p className="v4-lede">
-              Leads go cold when nobody replies. I&nbsp;set&nbsp;up GoHighLevel or fix yours, so&nbsp;new leads get a&nbsp;text or email reply in seconds, and follow-ups that stop when&nbsp;they&nbsp;book. Nothing goes live until it works on test&nbsp;contacts.
+              Leads go cold when nobody replies. I&nbsp;set&nbsp;up GoHighLevel or fix yours, so&nbsp;new leads get an email reply in seconds (or a&nbsp;text once your number is connected), and follow-ups that stop when&nbsp;they&nbsp;book. Nothing goes live until it works on test&nbsp;contacts.
             </p>
             {/* JB 2026-11-29: the lede picked by three blind reader panels (AU clinic owner, UK agency owner, US trades owner,
                 OnlineJobs.ph employer). "Text or email" since 11-29 (4 of 4 readers, none found it dishonest): true in a client's account; the demo pages say the demos are email only and why. "Part-time" lives in the top bar.

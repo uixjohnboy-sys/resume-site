@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "John Boy Roxas, GoHighLevel specialist",
     description:
-      "Leads answered. Calendars booked. I set up GoHighLevel or fix yours, so new leads get a text or email reply in seconds, and follow-ups that stop when they book.",
+      "Leads answered. Calendars booked. I set up GoHighLevel or fix yours, so new leads get an email reply in seconds (or a text once your number is connected), and follow-ups that stop when they book.",
     url: "https://www.johnboydesign.com",
     siteName: "John Boy Roxas",
     type: "website",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "John Boy Roxas, GoHighLevel specialist",
     description:
-      "Leads answered. Calendars booked. I set up GoHighLevel or fix yours, so new leads get a text or email reply in seconds, and follow-ups that stop when they book.",
+      "Leads answered. Calendars booked. I set up GoHighLevel or fix yours, so new leads get an email reply in seconds (or a text once your number is connected), and follow-ups that stop when they book.",
   },
 };
 

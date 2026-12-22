@@ -398,8 +398,8 @@ export default function FollowUpTeardown() {
           <p className="td-p td-who">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/intro/face-chip.webp" alt="John Boy Roxas" width={48} height={48} />
-            John Boy Roxas, HighLevel certified. I am in the Philippines (GMT+8) and work part-time, 4 to 6 hours a day, in Australian business hours, UK
-            afternoons or US mornings. <a href="/#intro">Watch my 1:21 intro</a>.
+            John Boy Roxas, HighLevel certified. I am in the Philippines (GMT+8) and work part-time, 4 to 6 hours a day, in Australian business hours or
+            US mornings. <a href="/#intro">Watch my 1:21 intro</a>.
           </p>
         </section>
 

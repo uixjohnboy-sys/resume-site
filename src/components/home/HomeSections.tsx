@@ -110,7 +110,11 @@ export default function HomeSections() {
                   <h3 className="hs-title">{w.title}</h3>
                   <p className="hs-problem">{PROBLEM[w.slug] ?? w.promise}</p>
                   <p className="hs-promise">{w.promise}</p>
-                  {clients.length ? <p className="hs-clients">Built for clients: {clients.join(", ")}</p> : null}
+                  {clients.length ? (
+                    <p className="hs-clients">
+                      The demos below are my own, on made-up businesses. I have done this kind of work for clients too: {clients.join(", ")}.
+                    </p>
+                  ) : null}
                 </header>
                 <SwipeRow label={w.title}>
                   {cards.map((p, i) => (
