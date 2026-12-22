@@ -216,6 +216,7 @@ export const work: Work[] = [
     seoDescription: "AI agents for GoHighLevel that answer customer messages from your own prices and rules, book simple jobs in your calendar and hand the rest to a person.",
     title: "AI agents",
     promise: "An AI that answers customer messages from your prices and rules. It books the simple jobs and passes the rest to you.",
+    plan: { label: "How I'd set up a GoHighLevel AI agent: a sample plan", href: "/sample-plan/ai" },
     lead: { kind: "My own demo", name: "Deskhand", line: "Books and moves cleaning jobs, and passes the rest to the owner. Prices come from the price list, never the AI. A simulation with fictional data." },
     live: { label: "Try Deskhand", href: "/demo/deskhand" },
     covers: [

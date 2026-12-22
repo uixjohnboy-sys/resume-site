@@ -35,6 +35,7 @@ export const PLANS = [
   { href: "/sample-plan", t: "A full system for a trades business", d: "Workflows, two AI agents and what connects, for a made-up electrician." },
   { href: "/sample-plan/agency", t: "A new client sub-account for an agency", d: "Built from your snapshot, inside your account, in five working days." },
   { href: "/sample-plan/fix", t: "A workflow that sends twice, or not at all", d: "Read-only first, proof for each problem, then the fixes on your yes." },
+  { href: "/sample-plan/ai", t: "An AI chat agent that answers and books", d: "GoHighLevel Conversation AI with approved facts, a hand-over and a test sheet." },
 ];
 
 export function MorePlans({ self }: { self: string }) {
