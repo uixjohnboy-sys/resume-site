@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { anton, host, plex } from "../fonts";
 import IntroPlayer from "@/components/home/IntroPlayer";
+import IntroTranscript from "@/components/home/IntroTranscript";
 import "../v4/v4.css";
 import "../home-dark.css";
 import "./intro.css";
@@ -43,6 +44,7 @@ export default function IntroPage() {
         <div className="v4-film ip-film">
           <IntroPlayer src="/intro/john-boy-roxas-intro.mp4" poster="/intro/poster-v2.webp" length="1:21" />
         </div>
+        <IntroTranscript />
 
         <div className="ip-foot">
           <p>

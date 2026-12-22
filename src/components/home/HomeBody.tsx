@@ -7,6 +7,7 @@ import AboutStory from "@/components/home/AboutStory";
 import ContactBlob from "@/components/home/ContactBlob";
 import IntroPlayer from "@/components/home/IntroPlayer";
 import IntroChip from "@/components/home/IntroChip";
+import IntroTranscript from "@/components/home/IntroTranscript";
 import { clients } from "@/lib/about";
 import "@/app/v4/v4.css";
 import "@/app/work/work.css";
@@ -122,6 +123,7 @@ export default function HomeBody({ hero }: { hero: ReactNode }) {
                 </div>
               )}
             </div>
+            {INTRO_VIDEO && <IntroTranscript />}
           </div>
         </section>
 

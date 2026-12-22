@@ -19,6 +19,10 @@
   margin-top: 32px;
   max-width: none;
 }
+/* the transcript lines up with the full-width film on this page */
+.v4-dark .ip-page .ip-transcript {
+  max-width: none;
+}
 .v4-dark .ip-foot {
   display: flex;
   flex-wrap: wrap;
