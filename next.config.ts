@@ -49,6 +49,9 @@ const nextConfig: NextConfig = {
       // /notify is retired (JB 2026-11-20): its copy said he was "fully loaded with client projects", the opposite of
       // what he tells clients now, and nothing linked to it. Old links land on the booking page.
       { source: "/notify", destination: "/book", permanent: true },
+      // /work has no index page (only /work/<slug>), so a trimmed URL was a 404 (2026-12-22). It lands on the
+      // homepage's work grid, the same place every work page's "All work" link goes.
+      { source: "/work", destination: "/#work", permanent: false },
       // The Coach OS walkthrough booking page moved to the coachos
       // subdomain so the whole prospect journey (fit assessment ->
       // booking) lives under one brand. Old links in already-sent
