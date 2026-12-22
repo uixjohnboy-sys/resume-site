@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import MailLink from "@/components/MailLink";
+import { MorePlans } from "@/components/samplePlan/PlanPage";
 import Link from "next/link";
 import { anton, host, plex } from "../fonts";
 import "../v4/v4.css";
@@ -141,6 +142,8 @@ export default function SamplePlan() {
               ))}
             </ol>
           </section>
+
+          <MorePlans self="/sample-plan" />
 
           <section className="sp-end">
             <h2>Then you decide.</h2>

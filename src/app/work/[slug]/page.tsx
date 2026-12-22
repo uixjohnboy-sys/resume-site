@@ -107,6 +107,11 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
                 <li key={c}>{c}</li>
               ))}
             </ul>
+            {w.plan && (
+              <a href={w.plan.href} className="wk-live">
+                {w.plan.label}
+              </a>
+            )}
           </div>
 
           {rest.length > 0 && (
