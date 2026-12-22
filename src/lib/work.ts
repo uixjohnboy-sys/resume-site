@@ -10,6 +10,9 @@ export type Proof = {
   kind: "Client work" | "My own demo" | "My own product";
   name: string;
   line: string;
+  /** Client work only: the role and dates exactly as on the CV (public/John-Boy-Roxas-Resume.pdf). */
+  role?: string;
+  when?: string;
   href?: string;
   cta?: string;
   /** A planned demo from the job-post research (PortfolioProjects\research\Most requested app builds.md), not public
@@ -178,16 +181,22 @@ export const work: Work[] = [
       {
         kind: "Client work",
         name: "K Australia Design",
+        role: "Lead GHL Automation Architect",
+        when: "Sep 2024 to Sep 2025",
         line: "Integrated one-click booking and CRM triggers that turned enquiries into confirmed appointments automatically. Built always-on nurture across SMS, email and voicemail drop, and managed A2P 10DLC registration (US SMS registration).",
       },
       {
         kind: "Client work",
         name: "Wrldinvsn",
+        role: "Lead Flow and Funnel Operations Specialist",
+        when: "Dec 2025 to Feb 2026",
         line: "Built an automated booking system with calendar sync, reminders and cancellation handling, and lead tracking from first click to close.",
       },
       {
         kind: "Client work",
         name: "Chaos to Closing",
+        role: "GoHighLevel Systems Builder",
+        when: "Mar 2026 to Sep 2026",
         line: "Built the client's entire business inside GoHighLevel from scratch, centred on social media lead capture and ManyChat nurture sequences.",
       },
       {
@@ -280,16 +289,22 @@ export const work: Work[] = [
       {
         kind: "Client work",
         name: "Wrldinvsn",
+        role: "Lead Flow and Funnel Operations Specialist",
+        when: "Dec 2025 to Feb 2026",
         line: "Designed landing pages and VSL pages for lead capture, and an automated booking system with calendar sync, reminders and cancellation handling.",
       },
       {
         kind: "Client work",
         name: "Chaos to Closing",
+        role: "GoHighLevel Systems Builder",
+        when: "Mar 2026 to Sep 2026",
         line: "Built the client's entire business inside GoHighLevel from scratch, centred on social media lead capture and ManyChat nurture sequences.",
       },
       {
         kind: "Client work",
         name: "Virtualasting",
+        role: "Automation and CRM Support",
+        when: "Feb 2021 to Jul 2024",
         line: "On the Masterpiece Las Vegas account: conversion-focused page design, with lead-capture forms connected to automated CRM workflows.",
       },
       KESTREL_PROOF,
@@ -354,6 +369,8 @@ export const work: Work[] = [
       {
         kind: "Client work",
         name: "Wrldinvsn",
+        role: "Lead Flow and Funnel Operations Specialist",
+        when: "Dec 2025 to Feb 2026",
         line: "Built end-to-end lead tracking from first click to close, so no opportunity was lost between tools.",
       },
       {
@@ -390,6 +407,8 @@ export const work: Work[] = [
       {
         kind: "Client work",
         name: "K Australia Design",
+        role: "Lead GHL Automation Architect",
+        when: "Sep 2024 to Sep 2025",
         line: "Built always-on nurture automation across SMS, email and voicemail drop, and managed A2P 10DLC registration (US SMS registration) to protect deliverability.",
       },
       {
@@ -422,6 +441,8 @@ export const work: Work[] = [
       {
         kind: "Client work",
         name: "K Australia Design",
+        role: "Lead GHL Automation Architect",
+        when: "Sep 2024 to Sep 2025",
         line: "Engineered scalable GoHighLevel infrastructure that let the agency onboard new clients without technical work each time.",
       },
       {

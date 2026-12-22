@@ -121,7 +121,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
               {rest.map((p) => (
                 <li key={p.name + p.kind} data-rv>
                   <p className="v4-case-tag">
-                    {p.kind} · {p.name}
+                    {p.kind} · {p.name}{p.role ? `, ${p.role}` : ""}{p.when ? ` · ${p.when}` : ""}
                     {p.soon && <span className="wk-soon-tag">Soon</span>}
                   </p>
                   <p>{p.line}</p>
