@@ -40,7 +40,7 @@ const plan: Plan = {
         items: [
           "Which snapshot, and which version of it, is the one to load?",
           "What changes for each clinic: names, hours, staff, services, links? Is there an intake form I fill it from?",
-          "Whose sending domain and phone number does each clinic use, and who registers the texts (A2P 10DLC or Sender ID)?",
+          "Whose sending domain and phone number does each clinic use, and who registers the clinic's sender name for text messages?",
           "Your naming rules for workflows, tags and folders, so my work looks like your team's.",
           "Who on your side signs off before a clinic goes live?",
         ],
