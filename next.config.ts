@@ -38,6 +38,9 @@ const nextConfig: NextConfig = {
       // two from fighting over fonts and globals. The rewrite gives it a clean
       // /schools address for the links that go out in email.
       { source: "/schools", destination: "/schools.html" },
+      // Datum Residential, a made-up Brisbane real estate site (funnel-studio\datum, G2 v2, 2026-12-22): a
+      // standalone static page with its own type and palette, served the same way as /schools.
+      { source: "/demo/datum", destination: "/demo/datum/index.html" },
     ];
   },
   async redirects() {
