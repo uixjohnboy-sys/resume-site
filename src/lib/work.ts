@@ -150,6 +150,8 @@ export type Work = {
   lead: { kind: Proof["kind"]; name: string; when?: string; line: string };
   /** The one thing to open from the index row. */
   live?: { label: string; href: string };
+  /** A sample plan for this kind of job (made-up business), shown under "What this usually covers". */
+  plan?: { label: string; href: string };
   covers: string[];
   proof: Proof[];
   shot?: { src: string; alt: string; w: number; h: number };
@@ -374,6 +376,7 @@ export const work: Work[] = [
     seoDescription: "GoHighLevel audit and fixes: workflows that misfire, triggers, calendars, forms and A2P 10DLC registration. You get a written list of every change I make.",
     title: "GoHighLevel fixes and audits",
     promise: "I find what's broken in your GoHighLevel account, fix it, and give you a written list of every change.",
+    plan: { label: "How I'd run a fix: a sample plan", href: "/sample-plan/fix" },
     lead: { kind: "Client work", name: "K Australia Design", when: "Sep 2024 to Sep 2025", line: "Managed A2P 10DLC registration (US SMS registration) to protect deliverability." },
     covers: [
       "Workflows that misfire, loop or send twice",
@@ -405,6 +408,7 @@ export const work: Work[] = [
     seoDescription: "White-label GoHighLevel setup for agencies: a niche sub-account built once and saved as a snapshot, with SaaS mode, custom values and a setup guide.",
     title: "Agency setup and snapshots",
     promise: "A sub-account set up once and saved as a snapshot, so each new client starts ready to run.",
+    plan: { label: "How I'd set up your next client: a sample plan", href: "/sample-plan/agency" },
     lead: { kind: "Client work", name: "K Australia Design", when: "Sep 2024 to Sep 2025", line: "GoHighLevel infrastructure that let the agency onboard new clients without technical work each time." },
     covers: [
       "A sub-account built for one niche, saved as a snapshot",

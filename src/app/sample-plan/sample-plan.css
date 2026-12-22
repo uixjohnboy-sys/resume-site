@@ -121,3 +121,66 @@
 .v4-nav-in .v4-nav-cta {
   margin-left: auto;
 }
+
+/* extra sample plans (2026-12-22): the day label over each step, the worked-example box, the plan links */
+.sp-stages h3 .sp-when {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--label);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.sp-aside {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+}
+.sp-aside a,
+.sp-agents h3 a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sp-note {
+  margin: -8px 0 20px;
+  color: var(--ink-2);
+}
+.sp-records {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.sp-records article {
+  padding: 28px 32px;
+  background: var(--panel);
+  border-radius: var(--radius);
+}
+.sp-records h3 {
+  font-size: 24px;
+}
+.sp-records dl {
+  margin: 0;
+}
+.sp-records dl > div {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.sp-records dt {
+  font-family: var(--label);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.sp-records dd {
+  margin: 4px 0 0;
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .sp-records article {
+    padding: 24px;
+  }
+}
