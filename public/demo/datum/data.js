@@ -13,22 +13,22 @@ window.DATUM = {
     'Bulimba': '4171',
     'Coorparoo': '4151',
     'Holland Park': '4121',
-    'Graceville': '4075'
+    'Sherwood': '4075'
   },
   /* Made-up Saturday-morning drive minutes between suburbs, written for this demo. Not live traffic. */
   drive: {
     'Paddington|Paddington': 5, 'Paddington|Wilston': 10, 'Paddington|Bulimba': 22, 'Paddington|Coorparoo': 18,
-    'Paddington|Holland Park': 22, 'Paddington|Graceville': 18,
-    'Wilston|Wilston': 5, 'Wilston|Bulimba': 22, 'Wilston|Coorparoo': 22, 'Wilston|Holland Park': 26, 'Wilston|Graceville': 24,
-    'Bulimba|Bulimba': 5, 'Bulimba|Coorparoo': 12, 'Bulimba|Holland Park': 16, 'Bulimba|Graceville': 28,
-    'Coorparoo|Coorparoo': 5, 'Coorparoo|Holland Park': 8, 'Coorparoo|Graceville': 20,
-    'Holland Park|Holland Park': 5, 'Holland Park|Graceville': 20,
-    'Graceville|Graceville': 5
+    'Paddington|Holland Park': 22, 'Paddington|Sherwood': 18,
+    'Wilston|Wilston': 5, 'Wilston|Bulimba': 22, 'Wilston|Coorparoo': 22, 'Wilston|Holland Park': 26, 'Wilston|Sherwood': 24,
+    'Bulimba|Bulimba': 5, 'Bulimba|Coorparoo': 12, 'Bulimba|Holland Park': 16, 'Bulimba|Sherwood': 28,
+    'Coorparoo|Coorparoo': 5, 'Coorparoo|Holland Park': 8, 'Coorparoo|Sherwood': 20,
+    'Holland Park|Holland Park': 5, 'Holland Park|Sherwood': 20,
+    'Sherwood|Sherwood': 5
   },
   agents: {
     mk: { name: 'Mara Kellett', area: 'Paddington and Wilston', mobile: '0491 570 156', email: 'mara@datum-residential.example' },
     tf: { name: 'Tom Ferreira', area: 'Bulimba and Coorparoo', mobile: '0491 570 157', email: 'tom@datum-residential.example' },
-    lp: { name: 'Lucy Pham', area: 'Holland Park and Graceville', mobile: '0491 570 158', email: 'lucy@datum-residential.example' }
+    lp: { name: 'Lucy Pham', area: 'Holland Park and Sherwood', mobile: '0491 570 158', email: 'lucy@datum-residential.example' }
   },
   homes: [
     {
@@ -150,7 +150,7 @@ window.DATUM = {
       }
     },
     {
-      id: 'h05', no: '05', street: '40 Wickstead Street', suburb: 'Graceville', beds: 5, baths: 3, car: 2, land: 810,
+      id: 'h05', no: '05', street: '40 Wickstead Street', suburb: 'Sherwood', beds: 5, baths: 3, car: 2, land: 810,
       status: 'sale', price: 'Auction', auctionTime: '11:30 am', open: ['11:45', '12:15'], agent: 'lp',
       kind: 'Queenslander, raised and built in underneath', facing: 'Living and rear deck face east-north-east.',
       levels: 'Upper level shown. Lower level: fifth bedroom, third bathroom, rumpus, laundry and a two-car garage.',
@@ -183,7 +183,7 @@ window.DATUM = {
       id: 'h06', no: '06', street: '22 Halsey Terrace', suburb: 'Bulimba', beds: 4, baths: 3, car: 2, land: 506,
       status: 'sale', price: 'Offers over $2,690,000', open: ['11:30', '12:00'], agent: 'tf',
       kind: 'Two-storey house, built recently', facing: 'Living and alfresco face north, with the pool beyond.',
-      levels: 'Ground floor shown. Upper floor: three bedrooms, two bathrooms and a retreat.',
+      levels: 'Ground floor shown. Upper floor: three bedrooms, two bathrooms and a sitting room.',
       north: 0,
       plan: {
         footprint: [[0, 0], [13.4, 0], [13.4, 15.6], [6, 15.6], [6, 17.6], [0, 17.6]],
