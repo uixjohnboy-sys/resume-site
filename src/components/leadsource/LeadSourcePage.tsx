@@ -28,7 +28,7 @@ export default function LeadSourcePage({ variant, paused, bookingBase }: Props) 
           If you book, we keep your first name, your email, the time you pick, the link you clicked and basic page visit details, only to show this demo. They
           are stored in HighLevel (GoHighLevel), a service based outside Australia. You will get a booking confirmation email and may get reminders. John Boy gets
           an alert email with your first name, time and source. We delete your details, your booking and that email within 30 days. HighLevel can restore deleted
-          contacts for up to 60 more days, then they are gone for good. If John Boy already knew you, only the demo booking is removed. The report never shows your name or email.
+          contacts for up to 60 more days and keeps some activity logs. If John Boy already knew you, the demo booking, its alert and the demo tags are removed; the link you clicked may stay in that contact's history. The report never shows your name or email.
         </p>
         <p>
           Questions or deletion sooner: <a href="mailto:uix.johnboy@gmail.com">uix.johnboy@gmail.com</a>
